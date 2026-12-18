@@ -80,7 +80,11 @@ class _LoginScreenState extends State<LoginScreen> {
                 textAlign: TextAlign.center,
                 style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
               ),
-              const Text('Student ID: 2200557', textAlign: TextAlign.center),
+              const Text(
+                'Student ID: 2200557',
+                textAlign: TextAlign.center,
+                style: TextStyle(fontSize: 14, color: Color(0xFF757575)),
+              ),
               const SizedBox(height: 24),
               TextField(
                 key: K.email,
@@ -122,6 +126,9 @@ class _LoginScreenState extends State<LoginScreen> {
                 key: K.register,
                 style: OutlinedButton.styleFrom(
                   minimumSize: const Size.fromHeight(48),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(8),
+                  ),
                 ),
                 onPressed: _busy
                     ? null

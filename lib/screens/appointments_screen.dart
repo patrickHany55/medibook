@@ -137,7 +137,7 @@ class _AppointmentCard extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 8),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
       child: ListTile(
-        contentPadding: const EdgeInsets.fromLTRB(16, 8, 8, 8),
+        contentPadding: const EdgeInsets.all(16),
         title: Text(
           appointment.patientName,
           style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
