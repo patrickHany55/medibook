@@ -4,7 +4,6 @@ import '../contract/keys.dart';
 import '../contract/service_scope.dart';
 import '../contract/services.dart';
 import '../screens/doctors_screen.dart';
-import '../services/firebase_auth_service.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -28,18 +27,6 @@ class _LoginScreenState extends State<LoginScreen> {
 
   Future<void> _run(Future<void> Function(AuthService auth) action) async {
     if (_busy) return;
-    final emailIsEmpty = _emailController.text.trim().isEmpty;
-    final passwordIsEmpty = _passwordController.text.isEmpty;
-    if (emailIsEmpty || passwordIsEmpty) {
-      setState(() {
-        _error = emailIsEmpty && passwordIsEmpty
-            ? 'Enter your email and password.'
-            : emailIsEmpty
-            ? 'Enter your email.'
-            : 'Enter your password.';
-      });
-      return;
-    }
     setState(() {
       _busy = true;
       _error = null;
@@ -51,13 +38,7 @@ class _LoginScreenState extends State<LoginScreen> {
         MaterialPageRoute(builder: (_) => const DoctorsScreen()),
       );
     } on AuthFailure catch (e) {
-      if (mounted) {
-        setState(() {
-          _error = e is InvalidCredentialsFailure
-              ? 'Wrong email or password.'
-              : e.message;
-        });
-      }
+      if (mounted) setState(() => _error = e.message);
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -126,9 +107,6 @@ class _LoginScreenState extends State<LoginScreen> {
                 key: K.register,
                 style: OutlinedButton.styleFrom(
                   minimumSize: const Size.fromHeight(48),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(8),
-                  ),
                 ),
                 onPressed: _busy
                     ? null
