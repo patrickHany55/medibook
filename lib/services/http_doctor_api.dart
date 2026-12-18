@@ -1,0 +1,28 @@
+import 'dart:convert';
+
+import 'package:http/http.dart' as http;
+import 'package:medibook/contract/services.dart';
+import 'package:medibook/models/doctor.dart';
+
+class HttpDoctorApi implements DoctorApi {
+  HttpDoctorApi({http.Client? client}) : _client = client ?? http.Client();
+
+  final http.Client _client;
+
+  static final Uri _usersUri =
+      Uri.parse('https://api.npoint.io/d5efefdc4ac87721263d ');
+
+  @override
+  Future<List<Doctor>> fetchDoctors() async {  
+    final response = await _client.get(_usersUri);
+
+    if (response.statusCode != 200) {
+      throw Exception('Could not load doctors (status ${response.statusCode})');
+    }
+
+    final data = jsonDecode(response.body) as List<dynamic>;
+    return data
+        .map((item) => Doctor.fromJson(item as Map<String, dynamic>))
+        .toList();
+  }
+}
