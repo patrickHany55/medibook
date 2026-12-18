@@ -1,8 +1,8 @@
 import 'dart:convert';
 
 import 'package:http/http.dart' as http;
-import 'package:medibook/contract/services.dart';
-import 'package:medibook/models/doctor.dart';
+import '../contract/services.dart';
+import '../models/doctor.dart';
 
 class HttpDoctorApi implements DoctorApi {
   HttpDoctorApi({http.Client? client}) : _client = client ?? http.Client();
