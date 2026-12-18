@@ -10,7 +10,7 @@ class HttpDoctorApi implements DoctorApi {
   final http.Client _client;
 
   static final Uri _usersUri =
-      Uri.parse('https://api.npoint.io/d5efefdc4ac87721263d ');
+      Uri.parse('https://api.npoint.io/d5efefdc4ac87721263d');
 
   @override
   Future<List<Doctor>> fetchDoctors() async {  

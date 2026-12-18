@@ -2,6 +2,10 @@ import 'package:firebase_auth/firebase_auth.dart';
 
 import '../contract/services.dart';
 
+class InvalidCredentialsFailure extends AuthFailure {
+  const InvalidCredentialsFailure(super.message);
+}
+
 class FirebaseAuthService implements AuthService {
   FirebaseAuthService({FirebaseAuth? auth})
     : _auth = auth ?? FirebaseAuth.instance;
@@ -16,6 +20,15 @@ class FirebaseAuthService implements AuthService {
     try {
       await _auth.signInWithEmailAndPassword(email: email, password: password);
     } on FirebaseAuthException catch (e) {
+      if (const {
+        'invalid-credential',
+        'invalid-login-credentials',
+        'wrong-password',
+        'user-not-found',
+        'invalid-email',
+      }.contains(e.code)) {
+        throw InvalidCredentialsFailure(e.message ?? e.code);
+      }
       throw AuthFailure(e.message ?? e.code);
     }
   }
